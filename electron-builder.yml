@@ -1,0 +1,54 @@
+appId: com.projectionjesus.app
+productName: Projection Jesus
+copyright: Copyright © 2026 Projection Jesus
+directories:
+  output: release
+  buildResources: resources
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - node_modules/sql.js/dist/sql-wasm.wasm
+  - package.json
+asar: true
+asarUnpack:
+  - node_modules/sql.js/dist/sql-wasm.wasm
+extraResources:
+  - from: resources/bibles
+    to: bibles
+    filter:
+      - "**/*"
+  - from: resources/icon.png
+    to: icon.png
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  artifactName: "Projection Jesus Setup ${version}.exe"
+  icon: resources/icon.ico
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Projection Jesus
+  runAfterFinish: true
+  installerLanguages:
+    - pt_BR
+    - en_US
+  language: "1046"
+linux:
+  target:
+    - target: deb
+      arch:
+        - x64
+  maintainer: "Projection Jesus <contato@projectionjesus.app>"
+  category: AudioVideo
+  artifactName: "Projection-Jesus-${version}-amd64.${ext}"
+  icon: resources/icon.png
+  desktop:
+    entry:
+      Name: Projection Jesus
+      Comment: Sistema profissional de projeção para igrejas
+      StartupWMClass: projection-jesus

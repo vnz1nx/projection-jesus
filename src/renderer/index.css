@@ -1,0 +1,184 @@
+@import "@fontsource/plus-jakarta-sans/400.css";
+@import "@fontsource/plus-jakarta-sans/500.css";
+@import "@fontsource/plus-jakarta-sans/600.css";
+@import "@fontsource/plus-jakarta-sans/700.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+@import "@fontsource/jetbrains-mono/600.css";
+@import "@fontsource/merriweather/400.css";
+@import "@fontsource/merriweather/700.css";
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-serif: "Merriweather", Georgia, serif;
+
+  --color-chassis: #0d0f12;
+  --color-surface: #15181e;
+  --color-elevated: #1d212a;
+  --color-well: #0a0c0f;
+  --color-ink: #f2f0eb;
+  --color-ink-secondary: #989ba6;
+  --color-ink-muted: #6c707d;
+  --color-tally-preview: #2ebf7e;
+  --color-tally-live: #e5484d;
+  --color-gold: #e5a93b;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-chassis: #0d0f12;
+  --bg-surface: #15181e;
+  --bg-elevated: #1d212a;
+  --bg-well: #0a0c0f;
+  --text-primary: #f2f0eb;
+  --text-secondary: #989ba6;
+  --text-muted: #6c707d;
+  --border-subtle: rgba(242, 240, 235, 0.09);
+  --border-strong: rgba(242, 240, 235, 0.16);
+  --tally-preview: #2ebf7e;
+  --tally-live: #e5484d;
+  --accent-gold: #e5a93b;
+  font-family: var(--font-sans);
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--bg-chassis);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Foco acessível nítido em dourado litúrgico */
+:where(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 2px;
+}
+
+/* Scrollbars discretas de console de estúdio */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(242, 240, 235, 0.16) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgba(242, 240, 235, 0.15);
+  border-radius: 3px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(242, 240, 235, 0.28);
+}
+
+/* Motivo assinatura — Tally Lights de broadcast */
+.tally-led {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  flex-shrink: 0;
+}
+
+.tally-led-preview {
+  background-color: var(--tally-preview);
+  box-shadow: 0 0 8px rgba(46, 191, 126, 0.55);
+}
+
+.tally-led-live {
+  background-color: var(--tally-live);
+  box-shadow: 0 0 8px rgba(229, 72, 77, 0.65);
+}
+
+.tally-led-gold {
+  background-color: var(--accent-gold);
+  box-shadow: 0 0 8px rgba(229, 169, 59, 0.5);
+}
+
+.tally-led-off {
+  background-color: rgba(242, 240, 235, 0.2);
+}
+
+.tally-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Sliders táteis estilo mesa de estúdio */
+input[type="range"].studio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(242, 240, 235, 0.14);
+  cursor: pointer;
+}
+
+input[type="range"].studio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 3px;
+  background: var(--text-primary);
+  border: 1.5px solid var(--accent-gold);
+  cursor: pointer;
+  transition: transform 120ms ease, background-color 120ms ease;
+}
+
+input[type="range"].studio-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+  background: var(--accent-gold);
+}
+
+input[type="range"].studio-slider::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border-radius: 3px;
+  background: var(--text-primary);
+  border: 1.5px solid var(--accent-gold);
+  cursor: pointer;
+}
+
+/* Fundo quadriculado para prévia de transparência OBS */
+.checkerboard-bg {
+  background-color: #161920;
+  background-image:
+    linear-gradient(45deg, #20242e 25%, transparent 25%),
+    linear-gradient(-45deg, #20242e 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #20242e 75%),
+    linear-gradient(-45deg, transparent 75%, #20242e 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
