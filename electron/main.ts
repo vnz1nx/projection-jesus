@@ -30,6 +30,14 @@ import { DisplayManager, resolveDistIndexPath } from './displayManager';
 import { OverlayServer } from './overlayServer';
 import { HolyricsImportService } from './holyricsImportService';
 
+// Otimizações de RAM/VRAM do Chromium/V8 sem interferir na fluidez ou qualidade de projeção do Telão
+app.commandLine.appendSwitch('js-flags', '--max-old-space-size=320');
+app.commandLine.appendSwitch('disable-features', 'SpareRendererForSitePerProcess,ScreenAIOCREnabled');
+if (process.platform === 'linux') {
+  app.commandLine.appendSwitch('ozone-platform-hint', 'auto');
+  app.commandLine.appendSwitch('enable-features', 'VaapiVideoDecodeLinuxGL');
+}
+
 // Registra protocolo customizado como privilegiado antes do app.whenReady() (obrigatório para streaming de vídeo HTML5)
 protocol.registerSchemesAsPrivileged([
   {
